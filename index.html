@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Majo 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0d47ff, #ff2b2b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+h1 {
+    color: #e6004c;
+}
+
+p {
+    font-size: 18px;
+}
+
+h2 {
+    margin-top: 20px;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #0d47ff;
+    color: white;
+}
+
+#noBtn {
+    background: #ff2b2b;
+    color: white;
+    position: absolute;
+}
+
+.final {
+    display: none;
+    font-size: 22px;
+    color: #e6004c;
+    margin-top: 15px;
+}
+
+/* corazones flotando */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+    opacity: 0.85;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) scale(1);
+    }
+    to {
+        transform: translateY(-10vh) scale(1.6);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>💖 Majo 💖</h1>
+
+    <p>
+        Desde que estás en mi vida todo se ha vuelto más colorido 🫶.
+    </p>
+
+    <p>
+        — Ezequiel
+    </p>
+
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">Sí 💙</button>
+        <button id="noBtn">No ❤️</button>
+    </div>
+
+    <div class="final" id="finalMsg">
+        ¡Sabía que dirías que sí! 💕✨<br>
+        Te quiero mucho 💖
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const finalMsg = document.getElementById("finalMsg");
+const buttons = document.querySelector(".buttons");
+
+// botón que huye
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("mouseover", moveNo);
+
+function moveNo() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// botón sí
+yesBtn.addEventListener("click", () => {
+    finalMsg.style.display = "block";
+    buttons.style.display = "none";
+});
+
+// corazones flotando
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
